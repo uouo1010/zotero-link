@@ -1,0 +1,16 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>打开 Zotero…</title>
+<p id="m">正在打开 Zotero…</p>
+<script>
+// 把 ?k=条目ID&p=页码[&g=群组ID] 转成 zotero://open-pdf 链接；只放行合法字符，防止被拿去跳到别处
+const q = new URLSearchParams(location.search);
+const k = q.get('k') || '', p = q.get('p') || '1', g = q.get('g');
+if (/^[A-Z0-9]{8}$/.test(k) && /^\d{1,5}$/.test(p) && (!g || /^\d{1,10}$/.test(g))) {
+  const url = `zotero://open-pdf/${g ? 'groups/' + g : 'library'}/items/${k}?page=${p}`;
+  location.href = url;
+  document.getElementById('m').innerHTML = `没有自动跳转的话，<a href="${url}">点这里打开 Zotero</a>`;
+} else {
+  document.getElementById('m').textContent = '链接参数不对';
+}
+</script>
